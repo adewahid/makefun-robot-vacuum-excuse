@@ -15,5 +15,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const EXCUSE =
   "That spot is now a protected archaeological site — I found a fossilised Cheerio and reported it to the museum.";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", EXCUSE + "\n", "utf8");
+// Write the entry line to /output/entry.txt with exactly one
+// trailing newline, creating the output directory if needed.
+function writeEntry(line: string): void {
+  mkdirSync("/output", { recursive: true });
+  writeFileSync("/output/entry.txt", line + "\n", "utf8");
+}
+
+writeEntry(EXCUSE);
